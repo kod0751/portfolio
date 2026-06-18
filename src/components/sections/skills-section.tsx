@@ -18,6 +18,11 @@ import {
   SiGit,
   SiFigma,
   SiVercel,
+  SiPython,
+  SiMysql,
+  SiPostgresql,
+  SiMongodb,
+  SiSpring,
 } from "react-icons/si";
 import { FaCss3Alt } from "react-icons/fa";
 import { DiVisualstudio } from "react-icons/di";
@@ -57,6 +62,17 @@ const skillCategories = [
       { name: "Zustand", icon: RiBearSmileLine, color: "#764ABC" },
       { name: "Redux", icon: SiRedux, color: "#764ABC" },
       { name: "React Query", icon: SiReactquery, color: "#FF4154" },
+    ],
+  },
+  {
+    title: "Backend & Database",
+    icon: Database,
+    skills: [
+      { name: "Python", icon: SiPython, color: "#3776AB" },
+      { name: "MySQL", icon: SiMysql, color: "#4479A1" },
+      { name: "PostgreSQL", icon: SiPostgresql, color: "#4169E1" },
+      { name: "MongoDB", icon: SiMongodb, color: "#47A248" },
+      { name: "Java Spring", icon: SiSpring, color: "#6DB33F" },
     ],
   },
   {
