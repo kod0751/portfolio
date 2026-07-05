@@ -21,7 +21,7 @@ const contactInfo = [
 ];
 
 const socialLinks = [
-  { icon: FaGithub, label: "GitHub", href: "https://github.com" },
+  { icon: FaGithub, label: "GitHub", href: "https://github.com/kod0751" },
 ];
 
 export function ContactSection() {
