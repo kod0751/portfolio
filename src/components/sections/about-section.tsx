@@ -1,6 +1,5 @@
 "use client";
 
-import { Mail } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -67,17 +66,12 @@ export function AboutSection() {
               <div className="flex flex-wrap gap-3 pt-2">
                 <Button variant="outline" size="icon" asChild>
                   <a
-                    href="https://github.com"
+                    href="https://github.com/kod0751"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="GitHub"
                   >
                     <FaGithub className="size-5" />
-                  </a>
-                </Button>
-                <Button variant="outline" size="icon" asChild>
-                  <a href="mailto:hello@example.com" aria-label="Email">
-                    <Mail className="size-5" />
                   </a>
                 </Button>
               </div>
