@@ -10,6 +10,12 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
+import {
   ArrowLeft,
   ExternalLink,
   Calendar,
@@ -18,6 +24,7 @@ import {
   Lightbulb,
   CheckCircle2,
 } from "lucide-react";
+import { useState } from "react";
 import { FaGithub, FaFigma, FaYoutube } from "react-icons/fa";
 import { Project } from "@/lib/projects-data";
 import { motion } from "framer-motion";
@@ -29,6 +36,7 @@ interface ProjectDetailProps {
 }
 
 export function ProjectDetail({ project, onBack }: ProjectDetailProps) {
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const hasLinks =
     project.github || project.demo || project.figma || project.youtube;
 
@@ -202,23 +210,62 @@ export function ProjectDetail({ project, onBack }: ProjectDetailProps) {
         </Card>
 
         {/* 아키텍처 이미지 */}
-        {project.architectureImage && (
+        {project.architectureImage && project.architectureImage.length > 0 && (
           <Card>
             <CardHeader>
               <CardTitle className="text-xl">아키텍처</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="relative w-full aspect-video rounded-lg overflow-hidden bg-muted">
-                <Image
-                  src={project.architectureImage}
-                  alt={`${project.title} 아키텍처`}
-                  fill
-                  className="object-contain"
-                />
+              <div
+                className={`grid gap-4 ${
+                  project.architectureImage.length === 1
+                    ? "grid-cols-1"
+                    : "grid-cols-1 md:grid-cols-2"
+                }`}
+              >
+                {project.architectureImage.map((img, index) => (
+                  <button
+                    key={index}
+                    type="button"
+                    onClick={() => setSelectedImage(img)}
+                    className="relative w-full aspect-video rounded-lg overflow-hidden bg-muted cursor-zoom-in group"
+                  >
+                    <Image
+                      src={img}
+                      alt={`${project.title} 아키텍처 ${index + 1}`}
+                      fill
+                      className="object-contain transition-transform group-hover:scale-105"
+                    />
+                  </button>
+                ))}
               </div>
             </CardContent>
           </Card>
         )}
+
+        <Dialog
+          open={!!selectedImage}
+          onOpenChange={() => setSelectedImage(null)}
+        >
+          <DialogContent className="max-w-4xl p-2">
+            <DialogTitle className="sr-only">
+              {project.title} 아키텍처 이미지 확대보기
+            </DialogTitle>
+            <DialogDescription className="sr-only">
+              클릭한 아키텍처 이미지를 크게 확인할 수 있습니다.
+            </DialogDescription>
+            {selectedImage && (
+              <div className="relative w-full aspect-video">
+                <Image
+                  src={selectedImage}
+                  alt="아키텍처 확대 이미지"
+                  fill
+                  className="object-contain"
+                />
+              </div>
+            )}
+          </DialogContent>
+        </Dialog>
 
         {/* 주요 성과 */}
         <Card>

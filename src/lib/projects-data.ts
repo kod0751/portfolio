@@ -27,7 +27,7 @@ export interface Project {
   statusMessage?: string;
   awards?: Award[];
   longDescription: string;
-  architectureImage?: string;
+  architectureImage?: string[];
   highlights: string[];
   challenges: Challenge[];
 }
@@ -49,7 +49,7 @@ export const projects: Project[] = [
       "서버 비용문제로 현재 오프라인 상태입니다. GitHub에서 코드를 확인하실 수 있습니다.",
     longDescription:
       "Calmiary는 현대인의 심리적 부담을 완화하기 위한 고민 기록 및 조언 플랫폼입니다. 사용자는 자신의 고민을 기록하고, AI 기반 맞춤형 조언을 받을 수 있습니다. 또한, 커뮤니티 기능을 통해 다른 사용자들과 고민을 공유하고, 다이어리 기능으로 일상을 기록할 수 있습니다.",
-    architectureImage: "/img/Calminary-IA.png",
+    architectureImage: ["/img/Calmiary.png", "/img/Calminary-IA.png"],
     highlights: [
       "React Hook Form 기반 실시간 폼 검증 및 사용자 정보 수정 인터페이스 구현",
       "React Query의 Infinite Query와 Intersection Observer를 활용한 무한 스크롤 게시글 목록 구현",
@@ -101,7 +101,7 @@ export const projects: Project[] = [
     ],
     longDescription:
       "Quizy는 개발자들의 IT 지식 향상을 위한 게임화된 학습 플랫폼입니다. 사용자는 다양한 주제의 퀴즈를 풀고, 점수를 획득하며, 리더보드를 통해 다른 사용자들과 경쟁할 수 있습니다.",
-    architectureImage: "/img/Quizy-IA.png",
+    architectureImage: ["/img/Quizy.png", "/img/Quizy-IA.png"],
     highlights: [
       "다중 모달 환경에서 발생하는 코드 중복 문제 해결을 위한 커스텀 훅 도입",
       "React Query 기반 사용자 데이터 캐싱 및 실시간 프로필 정보 동기화 구현",
@@ -143,6 +143,7 @@ export const projects: Project[] = [
     team: "개인 프로젝트",
     longDescription:
       "발바닥구조대는 경기도 내 유기동물 보호 및 입양을 지원하는 플랫폼입니다. 사용자는 유기동물 정보를 확인 할 수 있습니다. 또한, 보호소 위치 및 연락처 정보를 제공하여 신속한 구조 활동을 지원합니다.",
+    architectureImage: ["/img/PawHaven.png"],
     highlights: [
       "공공데이터포털의 경기도 유기동물 데이터를 활용한 실시간 정보 제공",
       "Chart.js를 활용한 유기동물 유형별 통계 시각화",
@@ -186,7 +187,10 @@ export const projects: Project[] = [
     team: "총 2명 (프론트엔드·ML 1명, 백엔드 1명)",
     longDescription:
       "EquipGuard는 제조 현장의 설비 고장을 사전에 예측하여 비용 손실을 방지하는 머신러닝 기반 시스템입니다. 사용자가 입력한 설비 데이터를 2단계 ML 파이프라인(Random Forest → LightGBM)으로 분석하여 고장 확률과 유형을 예측하고, 직관적인 대시보드로 결과를 제공합니다.",
-    architectureImage: "/img/EquipGuard-Architecture.png",
+    architectureImage: [
+      "/img/EquipGuard.png",
+      "/img/EquipGuard-Architecture.png",
+    ],
     highlights: [
       "데이터 불균형 문제를 2단계 분류(이진→다중) 파이프라인으로 해결하여 모델 성능 개선",
       "React 기반 프론트엔드와 Random Forest/LightGBM ML 모델을 직접 개발하고 API 통합",
@@ -240,7 +244,7 @@ export const projects: Project[] = [
     ],
     longDescription:
       "Royalty는 기업의 지식재산권을 보호하기 위한 스마트 상표 관리 솔루션입니다. 등록 전 이미지 및 상호 검색을 통해 중복 여부를 사전에 파악하고, 내 브랜드를 등록해두면 실시간으로 유사한 상표의 출원을 감지하여 알림을 제공합니다.",
-    architectureImage: "/img/Royalty-IA.png",
+    architectureImage: ["/img/royalty.png", "/img/Royalty-IA.png"],
     highlights: [
       "MobileNet과 Ko-SBERT를 활용한 이미지+텍스트 멀티모달 유사도 분석 시스템 구축",
       "누적된 AI 분석 이력을 활용하여 이미지·텍스트 유사도 추이를 시각화한 '상표 변천사' 서비스 구축",
