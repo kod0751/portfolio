@@ -53,7 +53,7 @@ export function Sidebar({ activeSection, onSectionChange }: SidebarProps) {
       </nav>
 
       <div className="pt-4 border-t border-sidebar-border">
-        <p className="text-xs text-muted-foreground">© 2024 Portfolio</p>
+        <p className="text-xs text-muted-foreground">© 2026 Portfolio</p>
       </div>
     </aside>
   );
