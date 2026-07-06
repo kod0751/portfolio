@@ -2,7 +2,7 @@
 
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Briefcase, GraduationCap, Award } from "lucide-react";
+import { Briefcase, GraduationCap, Award, Trophy } from "lucide-react";
 
 const experiences = [
   {
@@ -10,6 +10,7 @@ const experiences = [
     title: "부트캠프 수료",
     company: "프론트엔드 웹 데브코스",
     period: "2024.07 - 2024.12",
+    award: "최종 프로젝트 우수상",
     description:
       "HTML5/CSS3 웹 표준 및 JavaScript(ES6+) 비동기 프로그래밍 기초 확립, React 프레임워크 기반의 컴포넌트 중심 설계 및 상태 관리 라이브러리 활용",
     tags: ["React", "TypeScript", "Javascript", "HTML", "CSS", "Git", "OPENAI"],
@@ -19,6 +20,7 @@ const experiences = [
     title: "부트캠프 수료",
     company: "휴먼교육센터",
     period: "2025.11 - 2026.02",
+    award: "최종 프로젝트 최우수상",
     description:
       " Python 기반의 데이터 전처리 및 Numpy, Pandas를 활용한 데이터 분석/시각화 기초 확립, TensorFlow 기반의 머신러닝/딥러닝 모델 개발 및 데이터 플랫폼 파이프라인 활용",
     tags: [
@@ -65,9 +67,17 @@ export function ExperienceSection() {
                           {exp.company}
                         </p>
                       </div>
-                      <Badge variant="outline" className="shrink-0 w-fit">
-                        {exp.period}
-                      </Badge>
+                      <div className="flex flex-col items-end gap-1.5 shrink-0">
+                        <Badge variant="outline" className="w-fit">
+                          {exp.period}
+                        </Badge>
+                        {exp.award && (
+                          <Badge className="gap-1 bg-amber-500/10 text-amber-600 border-amber-500/20 hover:bg-amber-500/20 w-fit">
+                            <Trophy className="size-3" />
+                            {exp.award}
+                          </Badge>
+                        )}
+                      </div>
                     </div>
                     <ul className="list-disc list-inside space-y-1.5 text-muted-foreground text-sm mb-4">
                       {exp.description.split(",").map((sentence, sIndex) => {
