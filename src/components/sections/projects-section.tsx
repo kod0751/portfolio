@@ -12,6 +12,7 @@ import { ExternalLink, ArrowRight, Trophy } from "lucide-react";
 import { FaGithub, FaFigma, FaYoutube } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
 import { projects } from "@/lib/projects-data";
+import { LiveBadge } from "@/components/live-badge";
 
 interface ProjectsSectionProps {
   onProjectClick?: (projectSlug: string) => void;
@@ -45,6 +46,7 @@ export function ProjectsSection({ onProjectClick }: ProjectsSectionProps) {
                       {project.awards[0].rank}
                     </Badge>
                   )}
+                  {project.demo && <LiveBadge />}
                 </div>
                 <CardDescription className="mt-2 line-clamp-2">
                   {project.description}

@@ -29,6 +29,7 @@ import { FaGithub, FaFigma, FaYoutube } from "react-icons/fa";
 import { Project } from "@/lib/projects-data";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { LiveBadge } from "@/components/live-badge";
 
 interface ProjectDetailProps {
   project: Project;
@@ -57,9 +58,12 @@ export function ProjectDetail({ project, onBack }: ProjectDetailProps) {
         <div className="flex flex-col gap-4">
           <div className="flex items-start justify-between gap-4">
             <div className="flex-1">
-              <h2 className="text-3xl font-bold text-foreground">
-                {project.title}
-              </h2>
+              <div className="flex items-center gap-3 flex-wrap">
+                <h2 className="text-3xl font-bold text-foreground">
+                  {project.title}
+                </h2>
+                {project.demo && <LiveBadge />}
+              </div>
               <p className="text-muted-foreground mt-2 text-lg">
                 {project.description}
               </p>
