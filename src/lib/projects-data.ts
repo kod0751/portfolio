@@ -16,7 +16,6 @@ export interface Project {
   slug: string;
   title: string;
   description: string;
-  image: string;
   tech: string[];
   github: string;
   demo?: string;
@@ -24,7 +23,6 @@ export interface Project {
   youtube?: string;
   duration: string;
   team: string;
-  statusMessage?: string;
   awards?: Award[];
   longDescription: string;
   architectureImage?: string[];
@@ -37,16 +35,13 @@ export const projects: Project[] = [
     slug: "calmiary",
     title: "Calmiary",
     description: "현대인의 심리적 부담 완화를 위한 고민 기록 및 조언 플랫폼",
-    image: "/img/Calmiary.png",
     tech: ["React", "TypeScript", "Styled-Components", "OPENAI"],
     github:
       "https://github.com/prgrms-fe-devcourse/NFE1-1-3-Calmiary?tab=readme-ov-file",
     figma:
       "https://www.figma.com/design/MmGK6YWaN4SwIhipqj52fF/3%EC%B0%A8-2%ED%8C%80_Calminary?node-id=0-1&p=f&t=OgT5lUA0A0osb7Ra-0",
     duration: "2024.10 - 2024.11 (2개월)",
-    team: "총 4명 (프론트엔드 4명, 백엔드 1명)",
-    statusMessage:
-      "서버 비용문제로 현재 오프라인 상태입니다. GitHub에서 코드를 확인하실 수 있습니다.",
+    team: "총 4명 (프론트엔드 3명, 풀스택 1명)",
     longDescription:
       "Calmiary는 현대인의 심리적 부담을 완화하기 위한 고민 기록 및 조언 플랫폼입니다. 사용자는 자신의 고민을 기록하고, AI 기반 맞춤형 조언을 받을 수 있습니다. 또한, 커뮤니티 기능을 통해 다른 사용자들과 고민을 공유하고, 다이어리 기능으로 일상을 기록할 수 있습니다.",
     architectureImage: ["/img/Calmiary.png", "/img/Calminary-IA.png"],
@@ -78,7 +73,6 @@ export const projects: Project[] = [
     slug: "quizy",
     title: "Quizy",
     description: "개발자들의 IT 지식 향상을 위한 게임화된 학습 플랫폼",
-    image: "/img/Quizy.png",
     tech: ["React", "TypeScript", "Tailwind CSS", "Zustand", "React Query"],
     github:
       "https://github.com/prgrms-web-devcourse-final-project/WEB1_1_Endpoint_FE",
@@ -87,8 +81,6 @@ export const projects: Project[] = [
     youtube: "https://www.youtube.com/watch?v=K8iRQxYGXew",
     duration: "2024.11 - 2024.12 (2개월)",
     team: "총 8명 (프론트엔드 4명, 백엔드 4명)",
-    statusMessage:
-      "서버 비용문제로 현재 오프라인 상태입니다. GitHub에서 코드를 확인하실 수 있습니다.",
     awards: [
       {
         title: "프로그래머스 웹 데브코스 1기 최종 프로젝트",
@@ -129,7 +121,6 @@ export const projects: Project[] = [
     slug: "pawhaven",
     title: "발바닥구조대",
     description: "경기도 유기동물 보호 및 입양 지원 플랫폼",
-    image: "/img/PawHaven.png",
     tech: [
       "React",
       "Tailwind CSS",
@@ -172,7 +163,6 @@ export const projects: Project[] = [
     slug: "equipguard",
     title: "EquipGuard",
     description: "머신러닝 기반 설비 고장 예측 및 진단 시스템",
-    image: "/img/EquipGuard.png",
     tech: [
       "React",
       "TypeScript",
@@ -218,7 +208,6 @@ export const projects: Project[] = [
     slug: "royalty",
     title: "Royalty",
     description: "AI 기반 상표권 보호 및 유사 상표 모니터링 시스템",
-    image: "/img/royalty.png",
     tech: [
       "React",
       "TypeScript",
