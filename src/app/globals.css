@@ -6,30 +6,35 @@
   font-family: "NanumSquareNeo";
   src: url("../app/fonts/NanumSquareNeo-aLt.ttf");
   font-weight: 300;
+  font-display: swap;
 }
 
 @font-face {
   font-family: "NanumSquareNeo";
   src: url("../app/fonts/NanumSquareNeo-bRg.ttf");
   font-weight: 400;
+  font-display: swap;
 }
 
 @font-face {
   font-family: "NanumSquareNeo";
   src: url("../app/fonts/NanumSquareNeo-cBd.ttf");
   font-weight: 700;
+  font-display: swap;
 }
 
 @font-face {
   font-family: "NanumSquareNeo";
   src: url("../app/fonts/NanumSquareNeo-dEb.ttf");
   font-weight: 800;
+  font-display: swap;
 }
 
 @font-face {
   font-family: "NanumSquareNeo";
   src: url("../app/fonts/NanumSquareNeo-eHv.ttf");
   font-weight: 900;
+  font-display: swap;
 }
 
 @custom-variant dark (&:is(.dark, .dark *));
@@ -41,19 +46,19 @@
   --card-foreground: #4a3f35;
   --popover: #faf8f4;
   --popover-foreground: #4a3f35;
-  --primary: #d4a574;
-  --primary-foreground: #f9f7f3;
+  --primary: #946535;
+  --primary-foreground: #ffffff;
   --secondary: #ede6db;
   --secondary-foreground: #4a3f35;
   --muted: #e8dfd5;
-  --muted-foreground: #8b7a6b;
+  --muted-foreground: #6b5c4e;
   --accent: #e0b382;
   --accent-foreground: #f9f7f3;
   --destructive: #d4745a;
   --destructive-foreground: #f9f7f3;
   --border: #e8dfd5;
   --input: #e8dfd5;
-  --ring: #d4a574;
+  --ring: #946535;
   --chart-1: #d4a574;
   --chart-2: #e0b382;
   --chart-3: #c9a375;
@@ -62,12 +67,12 @@
   --radius: 0.75rem;
   --sidebar: #faf8f4;
   --sidebar-foreground: #4a3f35;
-  --sidebar-primary: #d4a574;
-  --sidebar-primary-foreground: #f9f7f3;
+  --sidebar-primary: #946535;
+  --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #ede6db;
   --sidebar-accent-foreground: #4a3f35;
   --sidebar-border: #e8dfd5;
-  --sidebar-ring: #d4a574;
+  --sidebar-ring: #946535;
 }
 
 .dark {
@@ -82,7 +87,7 @@
   --secondary: #352b1e;
   --secondary-foreground: #e8d5b8;
   --muted: #2e2418;
-  --muted-foreground: #8a7a65;
+  --muted-foreground: #ad9c84;
   --accent: #3d3020;
   --accent-foreground: #e8d5b8;
   --destructive: #c4614a;
@@ -155,6 +160,14 @@
   }
   body {
     @apply bg-background text-foreground;
+    /* 한글이 단어 중간에서 줄바꿈되지 않도록 */
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    line-height: 1.65;
+  }
+  p,
+  li {
+    text-wrap: pretty;
   }
   html {
     @apply font-sans;
