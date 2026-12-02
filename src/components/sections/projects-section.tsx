@@ -41,7 +41,7 @@ export function ProjectsSection({ onProjectClick }: ProjectsSectionProps) {
                     {project.title}
                   </CardTitle>
                   {project.awards && project.awards.length > 0 && (
-                    <Badge className="gap-1 bg-amber-500/10 text-amber-600 border-amber-500/20 hover:bg-amber-500/20">
+                    <Badge className="gap-1 bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/20 hover:bg-amber-500/20">
                       <Trophy className="size-3" />
                       {project.awards[0].rank}
                     </Badge>

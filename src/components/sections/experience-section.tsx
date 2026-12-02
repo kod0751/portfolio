@@ -72,14 +72,14 @@ export function ExperienceSection() {
                           {exp.period}
                         </Badge>
                         {exp.award && (
-                          <Badge className="gap-1 bg-amber-500/10 text-amber-600 border-amber-500/20 hover:bg-amber-500/20 w-fit">
+                          <Badge className="gap-1 bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/20 hover:bg-amber-500/20 w-fit">
                             <Trophy className="size-3" />
                             {exp.award}
                           </Badge>
                         )}
                       </div>
                     </div>
-                    <ul className="list-disc list-inside space-y-1.5 text-muted-foreground text-sm mb-4">
+                    <ul className="list-disc list-inside space-y-1.5 text-foreground/85 text-[15px] leading-relaxed mb-4">
                       {exp.description.split(",").map((sentence, sIndex) => {
                         const trimmedSentence = sentence.trim();
                         if (!trimmedSentence) return null;

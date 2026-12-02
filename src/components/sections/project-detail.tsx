@@ -69,7 +69,7 @@ export function ProjectDetail({ project, onBack }: ProjectDetailProps) {
               </p>
             </div>
             {project.awards && project.awards.length > 0 && (
-              <Badge className="shrink-0 gap-1.5 bg-amber-500/10 text-amber-600 border-amber-500/20 hover:bg-amber-500/20">
+              <Badge className="shrink-0 gap-1.5 bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/20 hover:bg-amber-500/20">
                 <Trophy className="size-3.5" />
                 {project.awards[0].rank}
               </Badge>
@@ -156,7 +156,7 @@ export function ProjectDetail({ project, onBack }: ProjectDetailProps) {
                     </h4>
                     <Badge
                       variant="outline"
-                      className="text-amber-600 border-amber-500/30"
+                      className="text-amber-700 dark:text-amber-400 border-amber-500/30"
                     >
                       {award.rank}
                     </Badge>
@@ -164,7 +164,7 @@ export function ProjectDetail({ project, onBack }: ProjectDetailProps) {
                   <p className="text-sm text-muted-foreground">
                     {award.organization} · {award.date}
                   </p>
-                  <p className="text-sm text-muted-foreground mt-2">
+                  <p className="text-[15px] leading-relaxed text-foreground/85 mt-2">
                     {award.description}
                   </p>
                 </div>
@@ -207,7 +207,7 @@ export function ProjectDetail({ project, onBack }: ProjectDetailProps) {
             <CardTitle className="text-xl">프로젝트 소개</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-muted-foreground leading-relaxed">
+            <p className="text-foreground/85 leading-relaxed whitespace-pre-line">
               {project.longDescription}
             </p>
           </CardContent>
@@ -289,10 +289,10 @@ export function ProjectDetail({ project, onBack }: ProjectDetailProps) {
                   transition={{ delay: index * 0.05 }}
                   className="flex items-start gap-3 p-3 rounded-lg bg-emerald-500/5 border border-emerald-500/10"
                 >
-                  <span className="flex items-center justify-center size-6 rounded-full bg-emerald-500/10 text-emerald-600 text-sm font-medium shrink-0">
+                  <span className="flex items-center justify-center size-6 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-sm font-medium shrink-0">
                     {index + 1}
                   </span>
-                  <span className="text-muted-foreground">{highlight}</span>
+                  <span className="text-foreground/85 leading-relaxed">{highlight}</span>
                 </motion.li>
               ))}
             </ul>
@@ -328,7 +328,7 @@ export function ProjectDetail({ project, onBack }: ProjectDetailProps) {
                   </h4>
                   <div className="ml-8 space-y-2">
                     <div className="p-3 rounded-lg bg-muted/50">
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-[15px] leading-relaxed text-foreground/85">
                         <span className="font-medium text-foreground">
                           문제:{" "}
                         </span>
@@ -336,7 +336,7 @@ export function ProjectDetail({ project, onBack }: ProjectDetailProps) {
                       </p>
                     </div>
                     <div className="p-3 rounded-lg bg-primary/5 border border-primary/10">
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-[15px] leading-relaxed text-foreground/85">
                         <span className="font-medium text-primary">해결: </span>
                         {challenge.solution}
                       </p>

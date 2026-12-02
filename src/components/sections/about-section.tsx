@@ -57,7 +57,7 @@ export function AboutSection() {
                 </div>
               </div>
 
-              <p className="text-muted-foreground leading-relaxed">
+              <p className="text-foreground/85 leading-relaxed">
                 사용자 경험을 최우선으로 생각하는 신입 프론트엔드 개발자입니다.
                 깔끔하고 직관적인 인터페이스를 만드는 것에 열정을 가지고 있으며,
                 새로운 기술을 배우고 적용하는 것을 즐깁니다.
@@ -83,7 +83,7 @@ export function AboutSection() {
       <Card>
         <CardContent className="p-6">
           <h3 className="font-semibold text-foreground mb-3">About Me</h3>
-          <div className="space-y-3 text-muted-foreground leading-relaxed">
+          <div className="space-y-3 text-foreground/85 leading-relaxed">
             <p>
               React와 Next.js를 주력으로 사용하며, TypeScript를 통한 타입 안정성
               있는 코드 작성을 선호합니다. SEO최적화를 통한 웹 접근성 향상과
