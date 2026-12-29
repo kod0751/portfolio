@@ -258,6 +258,61 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: "simpyo",
+    title: "쉼터",
+    description: "개인 호스트와 여행자를 잇는 감성 숙소 예약 플랫폼",
+    tech: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "TanStack Query",
+      "Zustand",
+      "Supabase",
+      "Vitest",
+      "Kakao Maps API",
+    ],
+    github: "https://github.com/kod0751/Simpyo",
+    demo: "https://simpyo-peach.vercel.app",
+    duration: "2026.07 - 진행 중",
+    team: "개인 프로젝트",
+    longDescription:
+      "쉼터는 개인 호스트와 여행자를 잇는 감성 숙소 예약 플랫폼입니다. 호스트는 8단계 등록 폼으로 숙소를 등록하고 예약을 관리하며, 게스트는 지역·카테고리·날짜로 숙소를 검색해 예약하고 찜과 리뷰를 남길 수 있습니다.\n서버 데이터·폼 입력·검색 조건·UI 상태를 성격에 맞는 곳에 나눠 관리하고, 상태를 모르는 UI 컴포넌트로 만들어 여러 화면에서 재사용하는 데 집중했습니다.",
+    architectureImage: ["/img/Simpyo.png"],
+    highlights: [
+      "8단계 숙소 등록 폼을 단계별 URL과 Zustand persist(sessionStorage)로 구현해 뒤로가기·새로고침에도 입력 유지",
+      "검색어·카테고리·정렬·날짜를 URL 쿼리로 관리해 새로고침하거나 링크를 공유해도 같은 검색 결과 제공",
+      "캘린더 선택 UI를 value/onChange로 저장 방식과 분리한 DateRangePicker로 만들어 목록 필터(URL)와 메인 검색(로컬 상태)에서 재사용",
+      "등록 폼의 단계 컴포넌트를 상태를 모르는 UI로 만들어 수정 화면에서 그대로 재조립",
+      "찜하기에 낙관적 업데이트를 적용해 즉시 반영하고 실패 시 롤백, 예약 후에는 쿼리 무효화로 예약 가능 날짜 갱신",
+      "모바일에서 사용자 메뉴·알림을 Portal 기반 바텀 시트로 표시 (끌어서 닫기, ESC, 배경 스크롤 잠금)",
+      "Vitest로 날짜·전화번호 등 유틸 단위 테스트를 작성하고, 테스트로 시간대에 따른 경계값 버그를 찾아 수정",
+    ],
+    challenges: [
+      {
+        title: "UTC 변환으로 예약 날짜가 하루 앞당겨지는 문제",
+        description:
+          "캘린더에서 15일을 선택했는데 14일로 저장되는 문제 발생. Date.toISOString()은 UTC 기준이라 한국 자정(KST 00:00)이 UTC로는 전날 15:00으로 변환되는 것이 원인",
+        solution:
+          "로컬 날짜 기준으로 문자열을 조합하는 toDateKey / parseDateKey 유틸로 날짜 변환을 한곳에 모으고, 테스트 실행 시간대를 Asia/Seoul로 고정한 단위 테스트로 재발 방지",
+      },
+      {
+        title: "드롭다운이 잘리거나 바깥을 클릭해도 닫히지 않는 문제",
+        description:
+          "필터 바와 헤더 안의 드롭다운이 바깥 클릭으로 닫히지 않음. 화면 전체를 덮는 fixed 오버레이로 바깥 클릭을 감지했는데, 부모의 backdrop-filter가 position: fixed의 기준을 화면이 아닌 부모 요소로 바꿔 오버레이가 부모 크기에 갇히는 것이 원인",
+        solution:
+          "바깥 클릭은 document 이벤트와 ref.contains()로 감지하도록 바꾸고, 화면 전체를 써야 하는 모바일 바텀 시트는 Portal로 body에 렌더링해 부모 CSS 영향에서 분리",
+      },
+      {
+        title: "화면에서 숨긴 데이터가 실제로는 노출되던 문제",
+        description:
+          "예약 금액을 브라우저에서 계산해 전송해 요청 조작으로 금액 변경이 가능했고, 화면에 표시하지 않던 호스트 전화번호가 select * 조회로 페이지 소스에 포함됨",
+        solution:
+          "예약 금액은 DB 트리거로 재계산하고, 조회는 공개 컬럼만 명시. RLS는 행 단위라 특정 컬럼을 숨길 수 없어 컬럼 권한과 security definer 함수로 예약 당사자에게만 연락처를 반환하도록 변경",
+      },
+    ],
+  },
 ];
 
 export function getProjectBySlug(slug: string): Project | undefined {
