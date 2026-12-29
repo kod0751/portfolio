@@ -176,7 +176,7 @@ export function ProjectDetail({ project, onBack }: ProjectDetailProps) {
         {/* 기간 & 팀 */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <Card>
-            <CardContent className="pt-6">
+            <CardContent className="pt-1">
               <div className="flex items-center gap-3 text-sm">
                 <Calendar className="size-5 text-primary" />
                 <div>
@@ -189,7 +189,7 @@ export function ProjectDetail({ project, onBack }: ProjectDetailProps) {
             </CardContent>
           </Card>
           <Card>
-            <CardContent className="pt-6">
+            <CardContent className="pt-1">
               <div className="flex items-center gap-3 text-sm">
                 <Users className="size-5 text-primary" />
                 <div>
@@ -292,7 +292,9 @@ export function ProjectDetail({ project, onBack }: ProjectDetailProps) {
                   <span className="flex items-center justify-center size-6 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-sm font-medium shrink-0">
                     {index + 1}
                   </span>
-                  <span className="text-foreground/85 leading-relaxed">{highlight}</span>
+                  <span className="text-foreground/85 leading-relaxed">
+                    {highlight}
+                  </span>
                 </motion.li>
               ))}
             </ul>
