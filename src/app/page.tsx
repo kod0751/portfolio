@@ -42,6 +42,12 @@ export default function PortfolioPage() {
     setSelectedProjectSlug(projectSlug);
   };
 
+  // About에서 상세로 들어가도 "프로젝트 목록으로"가 목록으로 돌아가도록 섹션도 함께 전환
+  const handleFeaturedProjectClick = (projectSlug: string) => {
+    setActiveSection("projects");
+    setSelectedProjectSlug(projectSlug);
+  };
+
   const handleBackToProjects = () => {
     setSelectedProjectSlug(null);
   };
@@ -77,7 +83,7 @@ export default function PortfolioPage() {
 
     switch (activeSection) {
       case "about":
-        return <AboutSection />;
+        return <AboutSection onProjectClick={handleFeaturedProjectClick} />;
       case "projects":
         return <ProjectsSection onProjectClick={handleProjectClick} />;
       case "skills":

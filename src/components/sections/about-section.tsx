@@ -4,8 +4,19 @@ import { FaGithub } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { ArrowRight, ExternalLink } from "lucide-react";
+import { getProjectBySlug } from "@/lib/projects-data";
+import { LiveBadge } from "@/components/live-badge";
 
-export function AboutSection() {
+const FEATURED_PROJECT_SLUG = "simpyo";
+
+interface AboutSectionProps {
+  onProjectClick?: (projectSlug: string) => void;
+}
+
+export function AboutSection({ onProjectClick }: AboutSectionProps) {
+  const featured = getProjectBySlug(FEATURED_PROJECT_SLUG);
+
   return (
     <div className="space-y-8">
       <Card className="overflow-hidden">
@@ -79,6 +90,50 @@ export function AboutSection() {
           </div>
         </CardContent>
       </Card>
+
+      {featured && (
+        <Card className="border-primary/30 bg-linear-to-br from-primary/5 to-transparent">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between gap-3 mb-3">
+              <p className="text-sm font-medium text-muted-foreground">
+                지금 운영 중인 프로젝트
+              </p>
+              {featured.demo && <LiveBadge />}
+            </div>
+            <h3 className="text-2xl font-bold text-foreground">
+              {featured.title}
+            </h3>
+            <p className="text-foreground/85 mt-1">{featured.description}</p>
+            <p className="text-sm text-muted-foreground mt-3">
+              {featured.tech.slice(0, 4).join(" · ")}
+            </p>
+            <div className="flex flex-wrap justify-end gap-2 mt-5">
+              {featured.demo && (
+                <Button variant="outline" size="sm" asChild>
+                  <a
+                    href={featured.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <ExternalLink className="size-4 mr-1.5" />
+                    사이트 방문
+                  </a>
+                </Button>
+              )}
+              {onProjectClick && (
+                <Button
+                  size="sm"
+                  className="group"
+                  onClick={() => onProjectClick(featured.slug)}
+                >
+                  자세히 보기
+                  <ArrowRight className="size-4 ml-1 transition-transform group-hover:translate-x-0.5" />
+                </Button>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       <Card>
         <CardContent className="p-6">
